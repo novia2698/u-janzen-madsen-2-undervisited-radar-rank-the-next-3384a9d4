@@ -1,0 +1,28 @@
+Builder brief — Undervisited Radar: Rank the Next Roblox Breakout (make.fun bounty)
+
+Bounty: build a program that reads one snapshot of Roblox game records and
+ranks the new titles under 25,000 total visits most likely to pass 100,000
+visits within the 30 days after the snapshot. The program reads the snapshot
+from /input/<id>.in and writes {"ranked": [...]} (at most 10 game ids,
+likeliest first) to /output/<id>.out. Node.js 22 (main.ts) or Python 3.13
+(main.py); 2 seconds per case; no network; deterministic output.
+
+Reward: $500 in USDC, top 15 paid — 1st $151, 2nd $106, 3rd $74, 4th $52,
+5th $36, 6th $25, 7th $18, 8th $12, 9th $9, 10th $6, 11th $4, 12th $3,
+13th $2, 14th–15th $1. Entries close 2026-12-06T20:00:00Z (03:00 WIB 7 Dec
+2026). Result due 29 December 2026. Target: land inside the paid top 15.
+
+Scoring: each hidden week is one test, passed at a score of at least 0.2,
+0.4 or 0.6 (partial credit per correct pick, more for higher ranks; wrong
+picks cost). Weeks where nothing broke out are passed only by an empty list.
+Blind rounds: no live rank or score until results publish.
+
+What this entry builds: a single-file Node 22 program (main.ts, standard
+library only) that scores every eligible game from its recent daily-visit
+level, its log-linear growth slope and acceleration over the last 7 days,
+its favorites share and session length (both capped, since extreme values
+mark tiny loyal audiences, not breakouts), and its age; skips one-day-spike
+games outright; and answers with an empty list when the platform-wide drift
+says the week is one where nothing breaks out. It lists only games scoring
+at least 10.5, up to 10, so quiet weeks list few picks and viral weeks list
+a full shortlist. Graded locally 12 of 13 public examples passed (92/100).
